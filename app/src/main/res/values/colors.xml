@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#00897B</color>
+    <color name="primary_dark">#00695C</color>
+    <color name="accent">#FFB300</color>
+    <color name="background">#F5F5F5</color>
+    <color name="white">#FFFFFF</color>
+    <color name="bmi_underweight">#1E88E5</color>
+    <color name="bmi_normal">#43A047</color>
+    <color name="bmi_overweight">#FB8C00</color>
+    <color name="bmi_obese">#E53935</color>
 </resources>
