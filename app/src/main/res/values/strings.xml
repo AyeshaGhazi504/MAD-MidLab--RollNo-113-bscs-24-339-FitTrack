@@ -1,10 +1,114 @@
 <resources>
     <string name="app_name">FitTrack</string>
+
+    <!-- Tabs -->
     <string name="tab_calculator">Calculator</string>
     <string name="tab_tips">Tips</string>
     <string name="tab_about">About</string>
-    <string name="welcome_text">Welcome to FitTrack</string>
-    <string name="calculator_placeholder">Calculator screen</string>
     <string name="tips_placeholder">Tips screen</string>
     <string name="about_placeholder">About screen</string>
+
+    <!-- Calculator form -->
+    <string name="hint_name">Full name</string>
+    <string name="hint_age">Age (years)</string>
+    <string name="hint_height">Height (cm)</string>
+    <string name="hint_weight">Weight (kg)</string>
+    <string name="label_gender">Gender</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="label_activity">Activity level</string>
+    <string name="btn_calculate">Calculate</string>
+    <string name="btn_reset">Reset</string>
+    <string-array name="activity_levels">
+        <item>Low</item>
+        <item>Moderate</item>
+        <item>High</item>
+    </string-array>
+
+    <!-- Validation errors -->
+    <string name="error_name">Please enter your name</string>
+    <string name="error_age">Age must be between 5 and 100</string>
+    <string name="error_height">Height must be between 50 and 250 cm</string>
+    <string name="error_weight">Weight must be between 10 and 300 kg</string>
+    <string name="error_gender">Please select a gender</string>
+
+    <!-- Result screen -->
+    <string name="title_result">Your Result</string>
+    <string name="label_bmi">Your BMI</string>
+    <string name="label_category">Category</string>
+    <string name="label_healthy_range">Healthy weight range</string>
+    <string name="label_water">Daily water intake</string>
+    <string name="result_name_format">Hello, %1$s</string>
+    <string name="result_bmi_format">%1$.1f</string>
+    <string name="result_range_format">%1$.1f - %2$.1f kg</string>
+    <string name="result_water_format">%1$.1f litres</string>
+    <string name="btn_recalculate">Recalculate</string>
+    <string name="btn_share">Share Result</string>
+    <string name="btn_health_tips">Health Tips</string>
+    <string name="share_text">My BMI is %1$.1f (%2$s) - via FitTrack</string>
+    <string name="share_chooser_title">Share your result</string>
+
+    <!-- BMI categories -->
+    <string-array name="bmi_categories">
+        <item>Underweight</item>
+        <item>Normal</item>
+        <item>Overweight</item>
+        <item>Obese</item>
+    </string-array>
+
+    <!-- Tips (Day 3) -->
+    <string-array name="tips_underweight">
+        <item>Eat more frequent balanced meals with protein</item>
+        <item>Add healthy snacks like nuts, yogurt and fruit</item>
+        <item>Do strength exercises to build muscle</item>
+        <item>See a doctor if the weight loss is unexplained</item>
+    </string-array>
+    <string-array name="tips_normal">
+        <item>Keep a balanced diet with fruits and vegetables</item>
+        <item>Exercise at least 30 minutes on most days</item>
+        <item>Sleep 7 to 8 hours every night</item>
+        <item>Drink enough water through the day</item>
+    </string-array>
+    <string-array name="tips_overweight">
+        <item>Reduce sugary drinks and fried food</item>
+        <item>Walk briskly for 30 to 45 minutes daily</item>
+        <item>Eat smaller portions and eat slowly</item>
+        <item>Track your weight once a week</item>
+    </string-array>
+    <string-array name="tips_obese">
+        <item>Consult a doctor or dietitian for a proper plan</item>
+        <item>Start with light walking and increase slowly</item>
+        <item>Cut back on processed food and sweets</item>
+        <item>Set small and realistic weight goals</item>
+    </string-array>
+    <string name="tips_no_result">Calculate your BMI first to see tips for your category.</string>
+    <string name="tips_heading">Tips for: %1$s</string>
+
+    <!-- About (Day 3) -->
+    <string name="about_purpose">FitTrack calculates your Body Mass Index (BMI), shows a colour-coded category, suggests daily water intake and gives health tips.</string>
+    <string name="about_disclaimer">Disclaimer: this app is not a medical diagnosis. Please consult a doctor for health advice.</string>
+    <string name="btn_who_link">WHO BMI Information</string>
+    <string name="btn_call_1122">Emergency: Call 1122</string>
+    <string name="who_url">https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight</string>
+    <string name="emergency_number">1122</string>
+
+    <!-- Options menu and dialogs (Day 3) -->
+    <string name="menu_reset">Reset</string>
+    <string name="menu_water_reminder">Water Reminder</string>
+    <string name="menu_about">About</string>
+    <string name="dialog_reset_title">Reset form</string>
+    <string name="dialog_reset_message">Clear all entered data?</string>
+    <string name="dialog_about_title">About FitTrack</string>
+    <string name="dialog_about_message">FitTrack version 1.0\nDeveloper: Ghazi</string>
+    <string name="dialog_yes">Yes</string>
+    <string name="dialog_no">No</string>
+    <string name="dialog_ok">OK</string>
+
+    <!-- Notification (Day 3) -->
+    <string name="channel_name">Water reminders</string>
+    <string name="channel_description">Reminders to drink water</string>
+    <string name="notification_title">FitTrack</string>
+    <string name="notification_water">Time to drink a glass of water, %1$s!</string>
+    <string name="default_user_name">friend</string>
+    <string name="permission_denied">Notification permission denied</string>
 </resources>
