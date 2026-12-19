@@ -4,4 +4,7 @@
     <string name="tab_tips">Tips</string>
     <string name="tab_about">About</string>
     <string name="welcome_text">Welcome to FitTrack</string>
+    <string name="calculator_placeholder">Calculator screen</string>
+    <string name="tips_placeholder">Tips screen</string>
+    <string name="about_placeholder">About screen</string>
 </resources>
