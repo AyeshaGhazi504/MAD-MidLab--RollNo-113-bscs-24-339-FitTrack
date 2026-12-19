@@ -21,9 +21,9 @@ A simple Android app that calculates BMI, shows the result with a colour-coded c
 - Landscape layout for the result screen; data survives rotation
 
 ## Screenshots
-| Calculator | Result | Tips |
-|---|---|---|
-| ![Calculator](screenshots/calculator.png) | ![Result](screenshots/result.png) | ![Tips](screenshots/tips.png) |
+| Calculator                                       | Result | Tips |
+|--------------------------------------------------|---|---|
+| ![Calculator](screenshots/fitnesscalculator.png) | ![Result](screenshots/result.png) | ![Tips](screenshots/tips.png) |
 
 | About | Landscape |
 |---|---|
