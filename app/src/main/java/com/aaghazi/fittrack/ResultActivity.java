@@ -5,8 +5,12 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 /** Shows the BMI result received from the calculator through intent extras. */
 public class ResultActivity extends AppCompatActivity {
@@ -22,8 +26,16 @@ public class ResultActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_result);
         setTitle(R.string.title_result);
+
+        // Keep content clear of the status bar and navigation bar
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.resultRoot), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return insets;
+        });
 
         // Receive the data sent by CalculatorFragment
         Intent intent = getIntent();
@@ -41,6 +53,7 @@ public class ResultActivity extends AppCompatActivity {
                 R.color.bmi_overweight, R.color.bmi_obese
         };
         String categoryName = categoryNames[categoryIndex];
+        int color = ContextCompat.getColor(this, categoryColors[categoryIndex]);
 
         TextView tvGreeting = findViewById(R.id.tvGreeting);
         TextView tvBmi = findViewById(R.id.tvBmi);
@@ -50,14 +63,23 @@ public class ResultActivity extends AppCompatActivity {
 
         tvGreeting.setText(getString(R.string.result_name_format, name));
         tvBmi.setText(getString(R.string.result_bmi_format, bmi));
+        tvBmi.setTextColor(color);
         tvCategory.setText(categoryName);
-        tvCategory.setTextColor(ContextCompat.getColor(this, categoryColors[categoryIndex]));
-        tvBmi.setTextColor(ContextCompat.getColor(this, categoryColors[categoryIndex]));
+        tvCategory.setTextColor(color);
         tvRange.setText(getString(R.string.result_range_format, minWeight, maxWeight));
         tvWater.setText(getString(R.string.result_water_format, waterLitres));
 
+        Button btnHealthTips = findViewById(R.id.btnHealthTips);
         Button btnShare = findViewById(R.id.btnShare);
         Button btnRecalculate = findViewById(R.id.btnRecalculate);
+
+        // Explicit intent: open the Tips tab of MainActivity
+        btnHealthTips.setOnClickListener(v -> {
+            Intent tips = new Intent(this, MainActivity.class);
+            tips.putExtra(MainActivity.EXTRA_OPEN_TIPS, true);
+            tips.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(tips);
+        });
 
         // Implicit intent: share the result as text
         btnShare.setOnClickListener(v -> {
