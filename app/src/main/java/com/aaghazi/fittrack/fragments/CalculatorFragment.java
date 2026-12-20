@@ -17,8 +17,16 @@ import com.aaghazi.fittrack.R;
 import com.aaghazi.fittrack.ResultActivity;
 import com.aaghazi.fittrack.utils.AppData;
 
-/** Screen 1: BMI calculator form with validation. */
+/** Screen 1: BMI calculator form with validation and rotation handling. */
 public class CalculatorFragment extends Fragment {
+
+    // Keys used to save the form before rotation
+    private static final String KEY_NAME = "key_name";
+    private static final String KEY_AGE = "key_age";
+    private static final String KEY_HEIGHT = "key_height";
+    private static final String KEY_WEIGHT = "key_weight";
+    private static final String KEY_GENDER = "key_gender";
+    private static final String KEY_ACTIVITY = "key_activity";
 
     private EditText etName, etAge, etHeight, etWeight;
     private RadioGroup rgGender;
@@ -44,6 +52,31 @@ public class CalculatorFragment extends Fragment {
 
         btnCalculate.setOnClickListener(v -> calculate());
         btnReset.setOnClickListener(v -> resetForm());
+
+        // Restore entered data after rotation
+        if (savedInstanceState != null) {
+            etName.setText(savedInstanceState.getString(KEY_NAME, ""));
+            etAge.setText(savedInstanceState.getString(KEY_AGE, ""));
+            etHeight.setText(savedInstanceState.getString(KEY_HEIGHT, ""));
+            etWeight.setText(savedInstanceState.getString(KEY_WEIGHT, ""));
+            rgGender.check(savedInstanceState.getInt(KEY_GENDER, -1));
+            spActivity.setSelection(savedInstanceState.getInt(KEY_ACTIVITY, 0));
+        }
+    }
+
+    /** Saves the entered data before the screen is rotated. */
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (etName == null) {
+            return; // view not created yet
+        }
+        outState.putString(KEY_NAME, etName.getText().toString());
+        outState.putString(KEY_AGE, etAge.getText().toString());
+        outState.putString(KEY_HEIGHT, etHeight.getText().toString());
+        outState.putString(KEY_WEIGHT, etWeight.getText().toString());
+        outState.putInt(KEY_GENDER, rgGender.getCheckedRadioButtonId());
+        outState.putInt(KEY_ACTIVITY, spActivity.getSelectedItemPosition());
     }
 
     /** Validates the form, calculates everything and opens ResultActivity. */
