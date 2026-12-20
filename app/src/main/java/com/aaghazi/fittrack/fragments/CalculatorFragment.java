@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment;
 
 import com.aaghazi.fittrack.R;
 import com.aaghazi.fittrack.ResultActivity;
+import com.aaghazi.fittrack.utils.AppData;
 
 /** Screen 1: BMI calculator form with validation. */
 public class CalculatorFragment extends Fragment {
@@ -80,6 +81,10 @@ public class CalculatorFragment extends Fragment {
             waterMl += 500;
         }
 
+        // Remember the result for the Tips tab and the water reminder
+        AppData.lastCategoryIndex = categoryIndex;
+        AppData.lastName = name;
+
         // Explicit intent: send all results with putExtra
         Intent intent = new Intent(requireContext(), ResultActivity.class);
         intent.putExtra(ResultActivity.EXTRA_NAME, name);
@@ -135,8 +140,8 @@ public class CalculatorFragment extends Fragment {
         }
     }
 
-    /** Clears every field and error. */
-    private void resetForm() {
+    /** Clears every field and error. Public so the Reset menu item can call it. */
+    public void resetForm() {
         etName.setText("");
         etAge.setText("");
         etHeight.setText("");
